@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-func ReadFileAsString(path string, seperator string) string {
+func ReadFileAsString(path string) string {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		panic(err)
