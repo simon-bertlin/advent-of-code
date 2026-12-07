@@ -14,6 +14,19 @@ func ReadFileAsString(path string) string {
 	return string(data)
 }
 
+func ReadGrid(path string) [][]rune {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil
+	}
+	lines := strings.Split(strings.TrimRight(string(data), "\r\n"), "\n")
+	grid := make([][]rune, len(lines))
+	for y, line := range lines {
+		grid[y] = []rune(line)
+	}
+	return grid
+}
+
 func ReadFileAsList(path string, seperator string) []string {
 	data, err := os.ReadFile(path)
 	if err != nil {
